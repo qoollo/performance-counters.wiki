@@ -18,7 +18,36 @@ public class TestMultiInstanceCategory : MultiInstanceCategoryWrapper<TestInstan
 }
 ```
 - Define counters as properties inside your categories and mark them with 'Counter' attribute:
+```C#
+public class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
+{
+    public TestSingleInstanceCategory() : base("Single", "desc") {  }
 
+    [Counter("TestElapsedTimeCounter")]
+    public ElapsedTimeCounter Elapsed { get; private set; }
+
+    [Counter("NumberOfItemsCounter")]
+    public NumberOfItemsCounter Count { get; private set; }
+
+    [Counter("TestOperationsPerSecondCounter")]
+    public OperationsPerSecondCounter OperationPerSec { get; private set; }
+
+    [Counter("TestAverageCountCounter")]
+    public AverageCountCounter Avg { get; private set; }
+
+    [Counter("TestAverageTimeCounter")]
+    public AverageTimeCounter AvgTime { get; private set; }
+
+    [Counter("TestMomentTimeCounter")]
+    public MomentTimeCounter MomentTime { get; private set; }
+}
+
+public class TestInstance: InstanceInMultiInstanceCategoryWrapper
+{
+    [Counter("Count")]
+    public NumberOfItemsCounter Count { get; private set; }
+}
+```
 - If you need, you can write the singleton counters container:
 
 - Create on application start-up the CounterFactory or load it from App.config:
