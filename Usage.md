@@ -101,3 +101,8 @@ Full example you can find here: [TestProject.Program.cs](https://github.com/qool
 
 
 ## Transparent initialization
+Every assembly can use it's own performance counters and define own PerfCountersContainer singleton. To simplify the counter initialization you can use 'Initializer' class:
+```C#
+Qoollo.PerformanceCounters.Initialization.Initializer.InitializeCategoryWrapper(rootCategory, typeof(<any public type in dependent assembly>).Assembly);
+```
+It scans the supplied assembly for classes inherited from 'PerfCountersContainer' (or tagged with attribute 'PerfCountersContainerAttribute') and call their initialization method (method tagged with 'PerfCountersInitializationMethodAttribute').
