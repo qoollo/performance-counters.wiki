@@ -81,6 +81,14 @@ counterFactory.InitAll();
 ```
 - Use counters:
 ```C#
+PerfCounters.TestSingle.Count.Increment();
+PerfCounters.TestSingle.OperationPerSec.OperationFinished();
+PerfCounters.TestSingle.Avg.RegisterValue(random.Next(0, 100));
+
+var timer = PerfCounters.TestSingle.AvgTime.StartNew();
+timer.Complete();
+
+PerfCounters.TestMulti[random.Next(0, 10).ToString()].Count.Increment();
 ```
 - Dispose counters factory when application is about to close:
 ```C#
