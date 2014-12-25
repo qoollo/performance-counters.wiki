@@ -68,14 +68,24 @@ internal class PerfCounters: Qoollo.PerformanceCounters.PerfCountersContainer
 }
 ```
 - Create on application start-up the CounterFactory or load it from App.config:
-
+```C#
+var counterFactory = PerfCountersInstantiationFactory.CreateCounterFactoryFromAppConfig("PerfCountersConfigurationSection");
+```
 - Initialize you categories:
-
+```C#
+PerfCounters.Init(counterFactory.CreateRootWrapper());
+```
 - Call InitAll on your factory:
-
+```C#
+counterFactory.InitAll();
+```
 - Use counters:
-
+```C#
+```
 - Dispose counters factory when application is about to close:
+```C#
+counterFactory.Dispose();
+```
 
 
 
