@@ -27,8 +27,16 @@ There are 3 types of categories supported by library:
 2. SingleInstanceCategory - category that directly contains counters;
 3. MultiInstanceCategory - category that have multiple instances of every counter. To use this category you should also write InstanceInMultiInstanceCategory. Instance can be created and removed in runtime. Examples: in NetworkModule you can track parameters per connection (every connection - separate instance).
 
-You can find how to use this categories [here](https://github.com/qoollo/performance-counters/wiki/Usage).
+You can find how to use this categories [here](https://github.com/qoollo/performance-counters/wiki/Usage) and [here](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs).
+
 
 ## Counters
+The library support following types of counters:
+- NumberOfItemsCounter - contains simple numeric value (example: measure umber of received requests);
+- OperationsPerSecondCounter - tracks the number of operations executed per second (example: measure performance of your code);
+- AverageCountCounter - contains the average of registered values (example: measure average size of queue);
+- AverageTimeCounter - tracks the average execution time of some process (example: measure average execution time of your functions);
+- MomentTimeCounter - contains latest registered time interval (example: fixate time of some process that executing only once);
+- ElapsedTimeCounter - tracks the time since counter was created or reseted (example: measure the total execution time of your application).
 
-
+Again, you can find examples [here](https://github.com/qoollo/performance-counters/wiki/Usage) and [here](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs).
