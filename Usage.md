@@ -95,6 +95,7 @@ PerfCounters.TestMulti[random.Next(0, 10).ToString()].Count.Increment();
 counterFactory.Dispose();
 ```
 
+Full sample you can find here: [TestProject.Program.cs](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs)
 
 
 ## Factories
