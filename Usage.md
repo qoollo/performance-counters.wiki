@@ -1,25 +1,25 @@
 ## Main steps
 - Write class for every category you need. You class should be inherited from one of 3 library category class: 
 ```C#
-public class TestEmptyCategory: EmptyCategoryWrapper
+internal class TestEmptyCategory: EmptyCategoryWrapper
 {
     public TestEmptyCategory() : base("Empty", "desc") { }
 }
-public class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
+internal class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
 {
     public TestSingleInstanceCategory() : base("Single", "desc") {  }
 }
-public class TestInstance: InstanceInMultiInstanceCategoryWrapper
+internal class TestInstance: InstanceInMultiInstanceCategoryWrapper
 {
 }
-public class TestMultiInstanceCategory : MultiInstanceCategoryWrapper<TestInstance>
+internal class TestMultiInstanceCategory : MultiInstanceCategoryWrapper<TestInstance>
 {
     public TestMultiInstanceCategory () : base("Multi", "desc") { }
 }
 ```
 - Define counters as properties inside your categories and mark them with 'Counter' attribute:
 ```C#
-public class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
+internal class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
 {
     public TestSingleInstanceCategory() : base("Single", "desc") {  }
 
@@ -42,14 +42,31 @@ public class TestSingleInstanceCategory: SingleInstanceCategoryWrapper
     public MomentTimeCounter MomentTime { get; private set; }
 }
 
-public class TestInstance: InstanceInMultiInstanceCategoryWrapper
+internal class TestInstance: InstanceInMultiInstanceCategoryWrapper
 {
     [Counter("Count")]
     public NumberOfItemsCounter Count { get; private set; }
 }
 ```
 - If you need, you can write the singleton counters container:
+```C#
+internal class PerfCounters: Qoollo.PerformanceCounters.PerfCountersContainer
+{
+    private static TestSingleInstance _singleInstance = CreateNullCategoryWrapper<TestSingleInstance>();
+    private static TestMultiInstance _multiInstance = CreateNullCategoryWrapper<TestMultiInstance>();
 
+    public static TestSingleInstance TestSingle { get { return _singleInstance; } }
+    public static TestMultiInstance TestMulti { get { return _multiInstance; } }
+
+    [PerfCountersInitializationMethod]
+    public static void Init(CategoryWrapper parent)
+    {
+        var intermediate = parent.CreateEmptySubCategory("PerfCounterTest", "description");
+        _singleInstance = intermediate.CreateSubCategory<TestSingleInstance>();
+        _multiInstance = intermediate.CreateSubCategory<TestMultiInstance>();
+    }
+}
+```
 - Create on application start-up the CounterFactory or load it from App.config:
 
 - Initialize you categories:
