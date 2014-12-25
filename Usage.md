@@ -95,17 +95,24 @@ PerfCounters.TestMulti[random.Next(0, 10).ToString()].Count.Increment();
 counterFactory.Dispose();
 ```
 
-Full sample you can find here: [TestProject.Program.cs](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs)
+Full example you can find here: [TestProject.Program.cs](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs)
 
 
 ## Factories
+Creating counters always started from creating counter factory. Performance counters library support following factories out of the box:
+- NullCounterFactory - factory for degenerated counters (you can use it when you currently don't need counters);
+- InternalCounterFactory - factory for counters, which values are available only inside application;
+- WinCounterFactory - wrapper for Windows Performance Counters;
+- NetCounterFactory - factory for counters, which values are distributed to remote WCF service;
+- GraphiteCounterFactory - factory for counters, which values are distributed to remote Graphite/Carbon server.
+
+
+## Categories
+
 
 
 ## Counters
 
-
-
-## Categories
 
 
 
