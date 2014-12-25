@@ -1,5 +1,5 @@
 ## Main steps
-1. Write class for every category you need. You class should be inherited from one of 3 library category class:
+- Write class for every category you need. You class should be inherited from one of 3 library category class: 
 ```C#
 public class TestEmptyCategory: EmptyCategoryWrapper
 {
@@ -17,19 +17,19 @@ public class TestMultiInstanceCategory : MultiInstanceCategoryWrapper<TestInstan
     public TestMultiInstanceCategory () : base("Multi", "desc") { }
 }
 ```
-2. Define counters as properties inside your categories and mark them with 'Counter' attribute:
+- Define counters as properties inside your categories and mark them with 'Counter' attribute:
 
-3. If you need, you can write the singleton counters container:
+- If you need, you can write the singleton counters container:
 
-4. Create on application start-up the CounterFactory or load it from App.config:
+- Create on application start-up the CounterFactory or load it from App.config:
 
-5. Initialize you categories:
+- Initialize you categories:
 
-6. Call InitAll on your factory:
+- Call InitAll on your factory:
 
-7. Use counters:
+- Use counters:
 
-8. Dispose counters factory when application is about to close:
+- Dispose counters factory when application is about to close:
 
 
 
