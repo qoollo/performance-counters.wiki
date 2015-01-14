@@ -88,6 +88,10 @@ PerfCounters.TestSingle.Avg.RegisterValue(random.Next(0, 100));
 var timer = PerfCounters.TestSingle.AvgTime.StartNew();
 timer.Complete();
 
+using (PerfCounters.TestSingle.AvgTime.StartNew())
+{
+}
+
 PerfCounters.TestMulti["1"].Count.Increment();
 PerfCounters.TestMulti["1"].Remove();
 ```
