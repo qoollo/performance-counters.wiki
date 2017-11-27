@@ -37,6 +37,7 @@ The library support following types of counters:
 - AverageCountCounter - contains the average of registered values (example: measure average size of queue);
 - AverageTimeCounter - tracks the average execution time of some process (example: measure average execution time of your functions);
 - MomentTimeCounter - contains latest registered time interval (example: fixate time of some process that executing only once);
-- ElapsedTimeCounter - tracks the time since counter was created or reseted (example: measure the total execution time of your application).
+- ElapsedTimeCounter - tracks the time since counter was created or reseted (example: measure the total execution time of your application);
+- DeltaCounter - shows the change in the measured attribute between the two most recent sample intervals (example: measure changes in processing rate).
 
 Again, you can find examples [here](https://github.com/qoollo/performance-counters/wiki/Usage) and [here](https://github.com/qoollo/performance-counters/blob/master/src/TestProject/Program.cs).
